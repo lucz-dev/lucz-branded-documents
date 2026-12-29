@@ -9,17 +9,12 @@ Create polished files from organization-owned brand and business context. Render
 
 ## Determine the output
 
-Interpret the user's words semantically:
-
-- A presentation request without the word "only" means `layout: slides` and formats `pdf,pptx`.
-- This includes wording such as "a PDF in presentation form": because the requested artifact is a presentation and the user did not say "only PDF", generate both PDF and editable PPTX.
-- A document request without the word "only" means `layout: document` and formats `docx,pdf`.
-- "Only PDF", "only PPTX", or "only DOCX" means exactly that one format. Use `slides` for PDF/PPTX presentations and `document` for PDF/DOCX documents.
-- If the user explicitly lists formats, honor that list when it is compatible with one layout. Ask for a choice if they mix PPTX and DOCX in the same deliverable.
-- A contract or any other legal document always overrides the generic format rules: use `document_kind: legal`, `layout: document`, and formats `docx,pdf`, even when the request names one format.
+- Presentations (including “PDF in presentation form”) default to `layout: slides`, formats `pdf,pptx`. Documents default to `layout: document`, formats `docx,pdf`. Honor “only” and explicit format lists. Ask if mixing PPTX and DOCX.
+- Legal documents always require `document_kind: legal`, `layout: document` and both `docx,pdf`.
+- For a general one-page PDF only, use `v:2`, `layout:"document"`, `formats:["pdf"]`, `single_page:true`. Keep blocks brief. On overflow shorten and rerender. Verify with `pdfinfo` and `pdftotext` together. Python has `pypdf`, no `fitz`.
 - If the user says not to update the CRM, skip every CRM read and write.
 
-Use a filesystem-safe base name. Never place a URL, local path, token, or binary data in renderer arguments.
+Use a safe `base_name` without extension. No URLs, local paths, tokens or binary data in renderer arguments.
 
 ## Gather organization context
 
